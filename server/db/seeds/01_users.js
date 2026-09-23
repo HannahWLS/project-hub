@@ -3,8 +3,12 @@
  * @returns { Promise<void> }
  */
 export async function seed(knex) {
-  // Deletes ALL existing entries
+  //Knex runs seed files alphabetically, so rename to 01_users.js to ensure this runs first, as ideas depend on users
+
+  // ideas depends on users, so clear ideas first
+  await knex('ideas').del()
   await knex('users').del()
+
   await knex('users').insert([
     { id: 1, name: 'Josh' },
     { id: 2, name: 'Sam' },
