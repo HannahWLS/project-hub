@@ -66,10 +66,8 @@
     "vitest": "^5.0.1"
   },
   "overrides": {
-    "sqlite3": {
-      "node-gyp": "12.2.0",
-      "tar": "7.5.7"
-    }
+    "sqlite3": "^6.0.1",
+    "tar": "^7.5.21"
   },
   "prettier": {
     "semi": false,
