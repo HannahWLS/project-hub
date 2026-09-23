@@ -1,1 +1,4 @@
-export interface IdeaCapabilities{}
+export interface IdeaCapabilities{
+  idea_id: number
+  capabilities_id: number
+}
