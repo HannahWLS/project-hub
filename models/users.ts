@@ -1,1 +1,4 @@
-export interface users{}
+export interface users{
+  id: number
+  name: string
+}
