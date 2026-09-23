@@ -75,5 +75,8 @@
     "semi": false,
     "singleQuote": true
   },
-  "browserslist": "> 2%, not dead"
+  "browserslist": "> 2%, not dead",
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true
+  }
 }
