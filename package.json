@@ -79,7 +79,7 @@
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
     "fsevents@2.3.3": true,
-    "sqlite3@5.1.7": true,
-    "esbuild": true
+    "esbuild": true,
+    "sqlite3": true
   }
 }
