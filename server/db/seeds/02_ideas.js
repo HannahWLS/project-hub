@@ -18,12 +18,12 @@ export async function seed(knex) {
     },
     {
       id: 2,
-      user_id: 1,
+      user_id: 2,
       emoji: '🚀',
       title: 'RECIPE ROULETTE',
       description_short:
         "Spin for a random recipe based on what's in your fridge.",
-      description_long: '',
+      description_long: 'xxxx',
       difficulty: 2,
     },
   ])
