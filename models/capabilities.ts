@@ -1,1 +1,4 @@
-export interface Capabilities{}
+export interface Capabilities{
+  id: number
+  name: string
+}
