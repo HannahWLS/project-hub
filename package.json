@@ -80,6 +80,6 @@
     "@parcel/watcher@2.6.0": true,
     "fsevents@2.3.3": true,
     "sqlite3@5.1.7": true,
-    "esbuild@0.28.2": true
+    "esbuild": true
   }
 }
