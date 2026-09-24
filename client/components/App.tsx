@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import type { Ideas } from '../models/ideas'
+import type { Ideas } from '../../models/ideas'
 
 //Place holder dummy data while awaiting backend code.
 const ideas: Ideas[] = [
