@@ -1,5 +1,5 @@
 // Import useQuery
-import { useNavigate } from 'react-router'
+import { useQuery } from '@tanstack/react-query'
 
 // Import superagent request
 import request from 'superagent'
@@ -8,4 +8,6 @@ import request from 'superagent'
 const rootURL = new URL(`/api/v1`, document.baseURI)
 
 // useIdeas function
-export default function useIdeas() {}
+export default function useIdeas() {
+  return useQuery
+}
