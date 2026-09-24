@@ -29,3 +29,9 @@ export default function EditIdeaForm({
     description_long,
   })
 }
+
+const handleChange = (
+  event: ChangeEvent<
+    HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+  >,
+) => {}
