@@ -109,13 +109,13 @@ export default function EditIdeaForm({
       <label htmlFor="description_long" className="label">
         Long Description
       </label>
-      <input 
-      type='text'
-      id='description_long'
-      name='description_long'
-      placeholder='Idea Long Description'
-      onChange={handleChange}
-      value={formState.description_long}
+      <input
+        type="text"
+        id="description_long"
+        name="description_long"
+        placeholder="Idea Long Description"
+        onChange={handleChange}
+        value={formState.description_long}
       />
     </form>
   )
