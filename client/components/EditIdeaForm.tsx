@@ -1,8 +1,14 @@
-// Import react components 
+// Import react components
 import { useState, FormEvent, ChangeEvent } from 'react'
 
 // Import useIdeas function
-import useIdeas from "../hooks/use-ideas";
+import useIdeas from '../hooks/use-ideas'
 
 // Import Ideas model
-import { Ideas } from '../../models/ideas';
+import { Ideas } from '../../models/ideas'
+
+// Add extra Props to Ideas model
+interface Props extends Ideas {
+  submitLabel: string
+  onSubmit: (_: Ideas) => void
+}
