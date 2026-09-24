@@ -74,7 +74,7 @@ export default function EditIdeaForm({
         type="text"
         id="name"
         name="name"
-        placeholder="Username"
+        placeholder="Idea Username"
         onChange={handleChange}
         value={formState.name}
       />
@@ -90,6 +90,19 @@ export default function EditIdeaForm({
         placeholder="Idea title"
         onChange={handleChange}
         value={formState.title}
+      />
+
+      {/* Short Description */}
+      <label htmlFor="description_short" className="label">
+        Short Description
+      </label>
+      <input
+        type="text"
+        id="description_short"
+        name="description_short"
+        placeholder="Idea Short Description"
+        onChange={handleChange}
+        value={formState.description_short}
       />
     </form>
   )
