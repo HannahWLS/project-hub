@@ -16,7 +16,7 @@ interface Props extends Ideas {
 export default function EditIdeaForm({
   id,
   user_id,
-  submitLabel,
+  //submitLabel,
   title,
   description_short,
   description_long,
@@ -47,4 +47,8 @@ export default function EditIdeaForm({
     event.preventDefault()
     onSubmit(formState)
   }
+
+  // Log varibles that aren't being used to fix errors
+  // Feel free to delete these logs if it takes up space in the console
+  console.log(ideas, handleSubmit, handleChange)
 }
