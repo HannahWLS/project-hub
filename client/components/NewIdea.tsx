@@ -1,11 +1,31 @@
 // Navigation
-import { useNavigate } from "react-router";
+import { useNavigate } from 'react-router'
 
 // Import Ideas model
 import { Ideas } from '../../models/ideas'
 
 // useCreateIdea hook
-import useCreateIdea from "../hooks/use-create-idea";
+import useCreateIdea from '../hooks/use-create-idea'
 
 // NewIdea function
-export default function NewIdea(){}
+export default function NewIdea() {
+  const createIdea = useCreateIdea()
+  const navigate = useNavigate()
+  const handleSubmit = async (idea: Ideas) => {
+    await createIdea.mutateAsync(idea)
+    navigate(`/ideas/${idea.title}`)
+  }
+
+  // Log out handleSubmit
+  console.log(handleSubmit)
+
+  // Return the idea form 
+  return (
+    <>
+      {/* A Navigation function between idea dates or topics ect could go here*/}
+      <h2>New Idea</h2>
+      {/*EditIdeaForm goes here*/}
+      
+    </>
+  )
+}
