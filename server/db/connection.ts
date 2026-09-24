@@ -21,8 +21,22 @@ export async function updateIdea(
   title: string,
   description_short: string,
   description_long: string
-) {
+): Promise<number> {
   return await connection('ideas').where('id', id).update({  title, description_short, description_long })
+}
+
+export async function addNewIdea(
+  user_id: string,
+  title: string,
+  description_long: string,
+  description_short: string
+): Promise<number> {
+  const result = await connection('ideas').insert({user_id, title, description_long, description_short})
+  const id = result[0]
+
+  console.log(result)
+
+  return id
 }
 
 

@@ -38,6 +38,26 @@ router.patch('/:id', async (req, res, next) => {
   }
 })
 
+router.post('/', async (req, res, next) => {
+  try {
+    const { user_id, title, description_long, description_short } = req.body
+    const id = await db.addNewIdea(
+      user_id,
+      title,
+      description_long,
+      description_short
+    )
+
+    const url = `/api/v1/ideas/${id}`
+    res.setHeader('ideas', url)
+    res.status(201).json({ location: url })
+
+  } catch (e) {
+    next(e)
+  }
+  
+})
+
 
 
 
