@@ -1,5 +1,5 @@
 /* eslint-disable react/jsx-key */
-import { createRoutesFromElements, Route } from 'react-router'
+import { createRoutesFromElements, Route, Routes } from 'react-router'
 import App from './components/App'
 import Idea from './components/Idea'
 import EditIdea from './components/EditIdea'
