@@ -3,6 +3,7 @@ export async function up(knex) {
     table.increments('id')
     table.integer('idea_id').references('ideas.id')
     table.integer('user_id').references('users.id')
+    table.string('comment')
   })
 }
 
