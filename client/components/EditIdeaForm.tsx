@@ -12,3 +12,12 @@ interface Props extends Ideas {
   submitLabel: string
   onSubmit: (_: Ideas) => void
 }
+
+export default function EditIdeaForm({
+  user_id,
+  title,
+  description_short,
+  description_long,
+  submitLabel,
+  onSubmit,
+}: Props) {}
