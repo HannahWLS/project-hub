@@ -34,4 +34,10 @@ const handleChange = (
   event: ChangeEvent<
     HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
   >,
-) => {}
+) => {
+  const { user_id, value } = EventTarget
+  setFormState((previous) => ({
+    ...previous,
+    [user_id]: value,
+  }))
+}
