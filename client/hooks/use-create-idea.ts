@@ -6,3 +6,6 @@ import request from 'superagent'
 
 // Import Ideas model
 import { Ideas } from '../../models/ideas'
+
+// Create rooturl
+const rooturl = new url('/api/v1', document.baseURI)
