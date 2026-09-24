@@ -1,0 +1,11 @@
+export async function up(knex) {
+  return knex.schema.createTable('votes', (table) => {
+    table.increments('id')
+    table.integer('idea_id').references('ideas.id')
+    table.integer('user_id').references('users.id')
+  })
+}
+
+export async function down(knex) {
+  return knex.schema.dropTable('votes')
+}
