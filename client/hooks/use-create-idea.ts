@@ -9,3 +9,6 @@ import { Ideas } from '../../models/ideas'
 
 // Create rooturl
 const rooturl = new url('/api/v1', document.baseURI)
+
+// useCreateIdea function
+export default function useCreateIdea(){}
