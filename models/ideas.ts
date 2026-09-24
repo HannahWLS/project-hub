@@ -6,4 +6,6 @@ export interface Ideas {
   description_short: string
   description_long: string
   difficulty: number
+  votes: number
+  comments: number
 }
