@@ -20,4 +20,6 @@ export default function EditIdeaForm({
   description_long,
   submitLabel,
   onSubmit,
-}: Props) {}
+}: Props) {
+  const ideas = useIdeas()
+}
