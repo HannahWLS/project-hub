@@ -15,7 +15,7 @@ interface Props extends Ideas {
 
 export default function EditIdeaForm({
   id,
-  user_id,
+  name,
   //submitLabel,
   title,
   description_short,
@@ -25,7 +25,7 @@ export default function EditIdeaForm({
   const ideas = useIdeas()
   const [formState, setFormState] = useState({
     id,
-    user_id,
+    name,
     title,
     description_short,
     description_long,
@@ -65,11 +65,19 @@ export default function EditIdeaForm({
       {/* Idea.id might need to be changed here putting it here for now */}
       <input type="hidden" name="id" value="{{idea.id}}" />
 
+      {/* User's name*/}
       <label htmlFor="label" className="label">
-        Idea name
+        Name
       </label>
       {/* Inputs go here */}
-      <input type="text" />
+      <input
+        type="text"
+        id="name"
+        name="name"
+        placeholder="Username"
+        onChange={handleChange}
+        value={formState.name}
+      />
     </form>
   )
 }

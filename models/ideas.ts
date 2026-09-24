@@ -1,6 +1,7 @@
 export interface Ideas {
   id: number
-  user_id: number
+  user_id?: number
+  name: string
   title: string
   description_short: string
   description_long: string
