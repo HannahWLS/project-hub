@@ -71,5 +71,5 @@ export default function EditIdeaForm({
 
   // Log varibles that aren't being used to fix errors
   // Feel free to delete these logs if it takes up space in the console
-  console.log(ideas, handleSubmit, handleChange)
+  console.log(handleChange)
 }
