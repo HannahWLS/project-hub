@@ -66,7 +66,7 @@ export default function EditIdeaForm({
       <input type="hidden" name="id" value="{{idea.id}}" />
 
       {/* User's name*/}
-      <label htmlFor="label" className="label">
+      <label htmlFor="name" className="label">
         Name
       </label>
       {/* Inputs go here */}
@@ -77,6 +77,19 @@ export default function EditIdeaForm({
         placeholder="Username"
         onChange={handleChange}
         value={formState.name}
+      />
+
+      {/* Title */}
+      <label htmlFor="title" className="label">
+        Title
+      </label>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        placeholder="Idea title"
+        onChange={handleChange}
+        value={formState.title}
       />
     </form>
   )
