@@ -8,7 +8,18 @@ import request from 'superagent'
 import { Ideas } from '../../models/ideas'
 
 // Create rooturl
-const rooturl = new url('/api/v1', document.baseURI)
+const rooturl = new URL('/api/v1', document.baseURI)
 
 // useCreateIdea function
-export default function useCreateIdea(){}
+export default function useCreateIdea() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (idea: Ideas) => {
+      await request.post(`${rooturl}/ideas`).send(idea)
+    },
+    onSuccess: () => {
+      // There is no queryKey yet
+      queryClient.invalidateQueries({ queryKey: ['ideas'] })
+    },
+  })
+}
