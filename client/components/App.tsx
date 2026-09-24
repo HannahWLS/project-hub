@@ -57,7 +57,7 @@ function App() {
 
       <main>
         <section>
-          <p>// Project Hub</p>
+          <p>Project Hub</p>
 
           <h1>Project Ideas</h1>
           <p>Brainstorm, explore and find your teams next build.</p>
