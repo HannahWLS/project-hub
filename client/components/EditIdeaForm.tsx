@@ -22,4 +22,10 @@ export default function EditIdeaForm({
   onSubmit,
 }: Props) {
   const ideas = useIdeas()
+  const [formSate, setFormState] = useState({
+    user_id,
+    title,
+    description_short,
+    description_long,
+  })
 }
