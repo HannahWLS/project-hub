@@ -15,6 +15,29 @@ router.get('/', async (req, res, next) => {
   }
 })
 
+router.patch('/:id', async (req, res, next) => {
+  try {
+    const {  title, user_id, description_short, description_long } = req.body
+    const id = Number(req.params.id)
+
+    const ideaUpdated = await db.updateIdea(
+      id,
+      user_id,
+      title,
+      description_short,
+      description_long
+    )
+
+    if(!ideaUpdated) {
+      return res.sendStatus(404)
+    }
+
+    res.sendStatus(204)
+  } catch(e){
+    next(e)
+  }
+})
+
 
 
 

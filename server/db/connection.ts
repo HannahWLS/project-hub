@@ -15,5 +15,15 @@ export async function getAllIdeas(): Promise<Ideas[]> {
   return ideas as Ideas[]
 }
 
+export async function updateIdea(
+  id: number,
+  user_id: string,
+  title: string,
+  description_short: string,
+  description_long: string
+) {
+  return await connection('ideas').where('id', id).update({  title, description_short, description_long })
+}
+
 
 export default connection
