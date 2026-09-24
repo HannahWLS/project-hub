@@ -52,6 +52,10 @@ export default function EditIdeaForm({
     return <h3>Loading</h3>
   }
 
+  if (ideas.isError || !ideas.data) {
+    return 'Failed to load the ideas data'
+  }
+
   // Log varibles that aren't being used to fix errors
   // Feel free to delete these logs if it takes up space in the console
   console.log(ideas, handleSubmit, handleChange)
