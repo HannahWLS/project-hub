@@ -56,6 +56,19 @@ export default function EditIdeaForm({
     return 'Failed to load the ideas data'
   }
 
+  return (
+    <form onSubmit={handleSubmit} className="form">
+      {/* Idea.id might need to be changed here putting it here for now */}
+      <input type="hidden" name="id" value="{{idea.id}}" />
+
+      <label htmlFor="label" className="label">
+        Idea name
+      </label>
+      {/* Inputs go here */}
+      <input type="text" />
+    </form>
+  )
+
   // Log varibles that aren't being used to fix errors
   // Feel free to delete these logs if it takes up space in the console
   console.log(ideas, handleSubmit, handleChange)
