@@ -14,30 +14,37 @@ interface Props extends Ideas {
 }
 
 export default function EditIdeaForm({
+  id,
   user_id,
+  submitLabel,
   title,
   description_short,
   description_long,
-  submitLabel,
   onSubmit,
 }: Props) {
   const ideas = useIdeas()
-  const [formSate, setFormState] = useState({
+  const [formState, setFormState] = useState({
+    id,
     user_id,
     title,
     description_short,
     description_long,
   })
-}
 
-const handleChange = (
-  event: ChangeEvent<
-    HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-  >,
-) => {
-  const { user_id, value } = EventTarget
-  setFormState((previous) => ({
-    ...previous,
-    [user_id]: value,
-  }))
+  const handleChange = (
+    event: ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => {
+    const { name, value } = event.target
+    setFormState((previous) => ({
+      ...previous,
+      [name]: value,
+    }))
+  }
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault()
+    onSubmit(formState)
+  }
 }
