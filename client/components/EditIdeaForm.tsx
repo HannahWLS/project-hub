@@ -43,6 +43,10 @@ export default function EditIdeaForm({
     }))
   }
 
+  // Log varibles that aren't being used to fix errors
+  // Feel free to delete these logs if it takes up space in the console
+  console.log(handleChange)
+
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault()
     onSubmit(formState)
@@ -68,8 +72,4 @@ export default function EditIdeaForm({
       <input type="text" />
     </form>
   )
-
-  // Log varibles that aren't being used to fix errors
-  // Feel free to delete these logs if it takes up space in the console
-  console.log(handleChange)
 }
