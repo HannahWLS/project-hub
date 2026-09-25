@@ -70,7 +70,7 @@ export default function EditIdeaForm({
         type="text"
         id="name"
         name="name"
-        placeholder="Idea Username"
+        placeholder="Username"
         onChange={handleChange}
         value={formState.name}
       />
@@ -83,7 +83,7 @@ export default function EditIdeaForm({
         type="text"
         id="title"
         name="title"
-        placeholder="Idea title"
+        placeholder="Idea Title"
         onChange={handleChange}
         value={formState.title}
       />
