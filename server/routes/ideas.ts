@@ -2,22 +2,40 @@ import express from 'express'
 
 import * as db from '../db/connection.ts'
 
-
 const router = express.Router()
 
 router.get('/', async (req, res, next) => {
-  try{
+  try {
     const ideas = await db.getAllIdeas()
 
     res.json({ ideas })
-  } catch(e) {
+  } catch (e) {
     next(e)
   }
 })
 
+// NEW!!! Get a single idea by ID
+
+router.get('/:id', async (req, res, next) => {
+  try {
+    const id = Number(req.params.id)
+    const idea = await db.getIdeaById(id)
+
+    if (!idea) {
+      return res.sendStatus(404)
+    }
+
+    res.json({ idea })
+  } catch (e) {
+    next(e)
+  }
+})
+
+//----------------------------
+
 router.patch('/:id', async (req, res, next) => {
   try {
-    const {  title, name, description_short, description_long } = req.body
+    const { title, name, description_short, description_long } = req.body
     const id = Number(req.params.id)
 
     const ideaUpdated = await db.updateIdea(
@@ -25,15 +43,15 @@ router.patch('/:id', async (req, res, next) => {
       name,
       title,
       description_short,
-      description_long
+      description_long,
     )
 
-    if(!ideaUpdated) {
+    if (!ideaUpdated) {
       return res.sendStatus(404)
     }
 
     res.sendStatus(204)
-  } catch(e){
+  } catch (e) {
     next(e)
   }
 })
@@ -45,20 +63,15 @@ router.post('/', async (req, res, next) => {
       name,
       title,
       description_long,
-      description_short
+      description_short,
     )
 
     const url = `/api/v1/ideas/${id}`
     res.setHeader('ideas', url)
-    res.status(201).json({ location: url })
-
+    res.status(201).json({ id })
   } catch (e) {
     next(e)
   }
-  
 })
-
-
-
 
 export default router

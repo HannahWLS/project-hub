@@ -11,12 +11,13 @@ import useCreateIdea from '../hooks/use-create-idea'
 import EditIdeaForm from './EditIdeaForm'
 
 // NewIdea function
+
 export default function NewIdea() {
   const createIdea = useCreateIdea()
   const navigate = useNavigate()
   const handleSubmit = async (idea: Ideas) => {
-    await createIdea.mutateAsync(idea)
-    navigate(`/ideas/${idea.title}`)
+    const newIdea = await createIdea.mutateAsync(idea)
+    navigate(`/ideas/${newIdea.id}`)
   }
 
   // Return the idea form
