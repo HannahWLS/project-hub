@@ -9,8 +9,8 @@ export async function seed(knex) {
 
   await knex('votes').del()
   await knex('comments').del()
+  await knex('similar_projects').del()
   await knex('ideas').del()
-
   await knex('users').del()
 
   await knex('users').insert([
