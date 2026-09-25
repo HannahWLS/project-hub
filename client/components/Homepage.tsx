@@ -25,11 +25,11 @@ function Homepage() {
 
       <main>
         <section>
-          <p>//ProjectHub</p>
+          <p>ProjectHub</p>
 
           <h1>Project Ideas</h1>
 
-          <p>Brainstorm, explore and find your team's next build.</p>
+          <p>Brainstorm, explore and find your teams next build.</p>
 
           <Link to="/ideas/new">
             <button>+ ADD IDEA</button>
