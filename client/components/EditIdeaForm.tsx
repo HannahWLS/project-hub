@@ -16,10 +16,10 @@ interface Props extends Ideas {
 export default function EditIdeaForm({
   id,
   name,
-  //submitLabel,
   title,
   description_short,
   description_long,
+  submitLabel,
   onSubmit,
 }: Props) {
   const ideas = useIdeas()
@@ -113,6 +113,9 @@ export default function EditIdeaForm({
         onChange={handleChange}
         value={formState.description_long}
       />
+
+      {/* Submit button */}
+      <button>{submitLabel}</button>
     </form>
   )
 }
