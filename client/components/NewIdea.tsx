@@ -7,6 +7,9 @@ import { Ideas } from '../../models/ideas'
 // useCreateIdea hook
 import useCreateIdea from '../hooks/use-create-idea'
 
+// Import EditIdeaForm
+import EditIdeaForm from './EditIdeaForm'
+
 // NewIdea function
 export default function NewIdea() {
   const createIdea = useCreateIdea()
