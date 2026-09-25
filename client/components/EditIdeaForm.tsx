@@ -150,7 +150,7 @@ export default function EditIdeaForm({
     </form>
   )
 }
-
+// left the original here in case i mucked anything up
 //   return (
 //     <form onSubmit={handleSubmit} className="form">
 //       {/* Idea.id might need to be changed here putting it here for now */}
