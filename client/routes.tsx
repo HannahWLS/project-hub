@@ -6,6 +6,7 @@ import NewIdea from './components/NewIdea'
 
 const routes = createRoutesFromElements(
   <Route path="/" element={<App />}>
+    <Route index element={<NewIdea />} />
     <Route path="/ideas/:id" element={<Idea />} />
     <Route path="/ideas/new" element={<NewIdea />} />
   </Route>,
