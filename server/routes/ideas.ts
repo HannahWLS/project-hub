@@ -15,6 +15,49 @@ router.get('/', async (req, res, next) => {
   }
 })
 
+router.patch('/:id', async (req, res, next) => {
+  try {
+    const {  title, name, description_short, description_long } = req.body
+    const id = Number(req.params.id)
+
+    const ideaUpdated = await db.updateIdea(
+      id,
+      name,
+      title,
+      description_short,
+      description_long
+    )
+
+    if(!ideaUpdated) {
+      return res.sendStatus(404)
+    }
+
+    res.sendStatus(204)
+  } catch(e){
+    next(e)
+  }
+})
+
+router.post('/', async (req, res, next) => {
+  try {
+    const { name, title, description_long, description_short } = req.body
+    const id = await db.addNewIdea(
+      name,
+      title,
+      description_long,
+      description_short
+    )
+
+    const url = `/api/v1/ideas/${id}`
+    res.setHeader('ideas', url)
+    res.status(201).json({ location: url })
+
+  } catch (e) {
+    next(e)
+  }
+  
+})
+
 
 
 
