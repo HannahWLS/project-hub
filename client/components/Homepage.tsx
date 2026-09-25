@@ -41,13 +41,19 @@ function Homepage() {
             <p>No ideas yet.</p>
           ) : (
             ideas.data?.ideas.map((idea) => (
-              <article key={idea.id}>
-                <span>{idea.name}</span>
+              <Link
+                to={`/ideas/${idea.id}`}
+                key={idea.id}
+                className="idea-link"
+              >
+                <article key={idea.id}>
+                  <span>{idea.name}</span>
 
-                <h2>{idea.title}</h2>
+                  <h2>{idea.title}</h2>
 
-                <p>{idea.description_short}</p>
-              </article>
+                  <p>{idea.description_short}</p>
+                </article>
+              </Link>
             ))
           )}
         </section>
