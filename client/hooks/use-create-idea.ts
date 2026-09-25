@@ -15,7 +15,7 @@ export default function useCreateIdea() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (idea: Ideas) => {
-      await request.post(`${rooturl}/:ideas/new`).send(idea)
+      await request.post(`${rooturl}/ideas`).send(idea)
     },
     onSuccess: () => {
       // There is no queryKey yet
