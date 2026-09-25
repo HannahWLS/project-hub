@@ -19,9 +19,6 @@ export default function NewIdea() {
     navigate(`/ideas/${idea.title}`)
   }
 
-  // Log out handleSubmit
-  console.log(handleSubmit)
-
   // Return the idea form
   return (
     <>
