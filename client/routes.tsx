@@ -1,17 +1,15 @@
 /* eslint-disable react/jsx-key */
 import { createRoutesFromElements, Route } from 'react-router'
 import App from './components/App'
-//import Idea from './components/Idea'
-//import EditIdea from './components/EditIdea'
-//import NewIdea from './components/NewIdea'
+import Idea from './components/Idea'
+import NewIdea from './components/NewIdea'
 
 const routes = createRoutesFromElements(
-  <Route path="/" element={<App />} />,
-
-  // Add these routes back when the components are ready:
-  // <Route path="/ideas/new" element={<NewIdea />} />
-  // <Route path="/ideas/:id" element={<Idea />} />
-  // <Route path="/ideas/:id/edit" element={<EditIdea />} />
+  <Route path="/" element={<App />}>
+    <Route index element={<NewIdea />} />
+    <Route path="/ideas/:id" element={<Idea />} />
+    <Route path="/ideas/new" element={<NewIdea />} />
+  </Route>,
 )
 
 export default routes
