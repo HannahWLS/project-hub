@@ -45,6 +45,17 @@ export default function SingleIdea() {
     return <p>There was an error loading the idea.</p>
   }
 
+  // Tailwind ----------
+  // mb: margin-bottom
+  // px: padding-left and padding-right (horizonal)
+  // py: padding-top and padding-bottom (vertical)
+  // max-w-5xl: max-width of 80rem (1280px)
+  // md: medium breakpoint (768px)
+  // mx-auto: margin left and right auto (centers the element)
+  // tracking: between letters
+  // leading: between lines
+  // justify-between: spreads evenly
+
   return (
     <div className="min-h-screen bg-[#f5f4ef] font-mono text-[#151515]">
       {/* Header */}
@@ -82,7 +93,7 @@ export default function SingleIdea() {
           {/* Title, description and edit button */}
           <div className="flex items-start justify-between gap-6">
             <div>
-              <h1 className="mb-4 text-4xl font-bold tracking-wide md:text-5xl">
+              <h1 className="mb-4 text-4xl font-bold tracking-wide ">
                 {idea.title.toUpperCase()}
               </h1>
 

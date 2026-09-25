@@ -55,14 +55,30 @@ export default function EditIdeaForm({
   if (ideas.isError || !ideas.data) {
     return 'Failed to load the ideas data'
   }
+  // Tailwind ----------
+  // mb: margin-bottom
+  // px: padding-left and padding-right
+  // py: padding-top and padding-bottom
+  // text-xs: text size extra small
+  // font-bold: font weight bold
+  // tracking-widest: letter spacing widest
+  // transition: transition effect
+  // hover:bg-black: background color black on hover
+  // hover:text-white: text color white on hover
 
   return (
-    <form onSubmit={handleSubmit} className="form">
+    <form
+      onSubmit={handleSubmit}
+      className="border border-[#d8d6cf] bg-white p-8 "
+    >
       {/* Idea.id might need to be changed here putting it here for now */}
       <input type="hidden" name="id" value="{{idea.id}}" />
 
       {/* User's name*/}
-      <label htmlFor="name" className="label">
+      <label
+        htmlFor="name"
+        className="mb-2 block text-[10px] tracking-[0.2em] text-gray-500 uppercase"
+      >
         Name
       </label>
       {/* Inputs go here */}
@@ -73,10 +89,14 @@ export default function EditIdeaForm({
         placeholder="Username"
         onChange={handleChange}
         value={formState.name}
+        className="mb-8 w-full border border-gray-300 bg-white px-4 py-3 font-sans text-sm outline-none transition placeholder:text-gray-400 focus:border-green-400"
       />
 
       {/* Title */}
-      <label htmlFor="title" className="label">
+      <label
+        htmlFor="title"
+        className="mb-2 block text-[10px] tracking-[0.2em] text-gray-500 uppercase"
+      >
         Title
       </label>
       <input
@@ -86,10 +106,14 @@ export default function EditIdeaForm({
         placeholder="Idea Title"
         onChange={handleChange}
         value={formState.title}
+        className="mb-8 w-full border border-gray-300 bg-white px-4 py-3 font-sans text-sm outline-none transition placeholder:text-gray-400 focus:border-green-400"
       />
 
       {/* Short Description */}
-      <label htmlFor="description_short" className="label">
+      <label
+        htmlFor="description_short"
+        className="mb-2 block text-[10px] tracking-[0.2em] text-gray-500 uppercase"
+      >
         Short Description
       </label>
       <input
@@ -99,10 +123,14 @@ export default function EditIdeaForm({
         placeholder="Idea Short Description"
         onChange={handleChange}
         value={formState.description_short}
+        className="mb-8 w-full border border-gray-300 bg-white px-4 py-3 font-sans text-sm outline-none transition placeholder:text-gray-400 focus:border-green-400"
       />
 
       {/* Long Description*/}
-      <label htmlFor="description_long" className="label">
+      <label
+        htmlFor="description_long"
+        className="mb-2 block text-[10px] tracking-[0.2em] text-gray-500 uppercase"
+      >
         Long Description
       </label>
       <input
@@ -112,10 +140,77 @@ export default function EditIdeaForm({
         placeholder="Idea Long Description"
         onChange={handleChange}
         value={formState.description_long}
+        className="mb-8 w-full border border-gray-300 bg-white px-4 py-3 font-sans text-sm outline-none transition placeholder:text-gray-400 focus:border-green-400"
       />
 
       {/* Submit button */}
-      <button>{submitLabel}</button>
+      <button className="bg-green-400 px-6 py-3 text-xs font-bold tracking-widest uppercase transition hover:bg-black hover:text-white">
+        {submitLabel}
+      </button>
     </form>
   )
 }
+
+//   return (
+//     <form onSubmit={handleSubmit} className="form">
+//       {/* Idea.id might need to be changed here putting it here for now */}
+//       <input type="hidden" name="id" value="{{idea.id}}" />
+
+//       {/* User's name*/}
+//       <label htmlFor="name" className="label">
+//         Name
+//       </label>
+//       {/* Inputs go here */}
+//       <input
+//         type="text"
+//         id="name"
+//         name="name"
+//         placeholder="Username"
+//         onChange={handleChange}
+//         value={formState.name}
+//       />
+
+//       {/* Title */}
+//       <label htmlFor="title" className="label">
+//         Title
+//       </label>
+//       <input
+//         type="text"
+//         id="title"
+//         name="title"
+//         placeholder="Idea Title"
+//         onChange={handleChange}
+//         value={formState.title}
+//       />
+
+//       {/* Short Description */}
+//       <label htmlFor="description_short" className="label">
+//         Short Description
+//       </label>
+//       <input
+//         type="text"
+//         id="description_short"
+//         name="description_short"
+//         placeholder="Idea Short Description"
+//         onChange={handleChange}
+//         value={formState.description_short}
+//       />
+
+//       {/* Long Description*/}
+//       <label htmlFor="description_long" className="label">
+//         Long Description
+//       </label>
+//       <input
+//         type="text"
+//         id="description_long"
+//         name="description_long"
+//         placeholder="Idea Long Description"
+//         onChange={handleChange}
+//         value={formState.description_long}
+//       />
+
+//       {/* Submit button */}
+//       <button>{submitLabel}</button>
+//     </form>
+//   )
+// }
