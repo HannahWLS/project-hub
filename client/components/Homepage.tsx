@@ -17,6 +17,21 @@ function Homepage() {
     )
   }
 
+  // Tailwind ----------
+  // mb: margin-bottom
+  // px: padding-left and padding-right
+  // py: padding-top and padding-bottom
+  // max-w-5xl: max-width of 80rem (1280px)
+  // md: medium breakpoint (768px)
+  // lg: large breakpoint (1024px)
+  // text-gray-600: text color gray-600
+  // text-green-500: text color green-500
+  // hover:text-black: on hover, text color black
+  // hover:bg-black: on hover, background color black
+  // hover:text-white: on hover, text color white
+  // mx-auto: margin left and right auto (centers the element)
+  //lg:grid-cols-3: on large screens, grid has 3 columns
+
   return (
     <div className="min-h-screen bg-[#f5f4ef] font-mono text-[#151515]">
       {/* Header */}
@@ -38,11 +53,11 @@ function Homepage() {
             ProjectHub
           </p>
 
-          <h1 className="mb-4 text-4xl font-bold tracking-wide md:text-5xl">
+          <h1 className="mb-4 text-4xl font-bold tracking-wide">
             Project Ideas
           </h1>
 
-          <p className="mb-8 max-w-2xl leading-7 text-gray-600">
+          <p className="mb-13 max-w-2xl  text-gray-600">
             Brainstorm, explore and find your teams next build.
           </p>
 
@@ -53,7 +68,7 @@ function Homepage() {
           </Link>
         </section>
 
-        <section className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <section className="grid gap-5  grid-cols-3">
           {ideas.data?.ideas.length === 0 ? (
             <p className="text-sm text-gray-500">No ideas yet.</p>
           ) : (
@@ -71,7 +86,7 @@ function Homepage() {
                     {idea.title}
                   </h2>
 
-                  <p className="font-sans text-sm leading-6 text-gray-600">
+                  <p className="font-sans text-sm  text-gray-600">
                     {idea.description_short}
                   </p>
                 </article>
