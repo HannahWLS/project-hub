@@ -17,7 +17,7 @@ export default function useIdeas() {
     queryFn: async () => {
       const res = await request.get(`${rootURL}/ideas`)
       if (res.ok) {
-        return res.body as { ideas: Ideas }
+        return res.body as { ideas: Ideas[] }
       }
 
       throw new Error(res.text)
