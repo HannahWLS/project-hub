@@ -56,4 +56,22 @@ export async function addNewIdea(
   return id
 }
 
+// NEW! Votes function added Sat 12:07 by Hannah
+export async function addVote(ideaId: number) {
+  return connection('votes').insert({
+    idea_id: ideaId,
+  })
+}
+
+export async function getVotesByIdeaId(ideaId: number) {
+  const result = await connection('votes')
+    .where('idea_id', ideaId)
+    .count('id as votes')
+    .first()
+
+  return Number(result?.votes)
+}
+
+// ---------------------------------------------------------
+
 export default connection

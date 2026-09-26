@@ -1,6 +1,9 @@
 import { Link, useParams } from 'react-router'
 import { useIdea } from '../hooks/use-ideas'
 
+// Votes import
+import { useAddVote, useVotes } from '../hooks/use-votes'
+
 // Placeholder data for sections not connected to the database yet
 const placeholderData = {
   difficulty: 3,
@@ -34,6 +37,8 @@ export default function SingleIdea() {
 
   // Get the idea from the database
   const { data: idea, isPending, isError } = useIdea(Number(id))
+  const { data: votes } = useVotes(Number(id))
+  const addVote = useAddVote(Number(id))
 
   // Show while data is loading
   if (isPending) {
@@ -55,6 +60,9 @@ export default function SingleIdea() {
   // tracking: between letters
   // leading: between lines
   // justify-between: spreads evenly
+
+  const difficultyLabel =
+    idea.difficulty <= 2 ? 'EASY' : idea.difficulty === 3 ? 'MEDIUM' : 'HARD'
 
   return (
     <div className="min-h-screen bg-[#f5f4ef] font-mono text-[#151515]">
@@ -110,26 +118,48 @@ export default function SingleIdea() {
             </Link>
           </div>
 
-          {/* Difficulty */}
-          <div className="mt-10 mb-8">
-            <div className="inline-block border border-gray-300 bg-white p-5">
+          {/* Difficulty + Votes */}
+          <div className="mt-10 mb-8 flex gap-4">
+            {/* Difficulty */}
+            <div className="border border-gray-300 bg-white p-5">
               <p className="mb-3 text-[10px] tracking-[0.2em] text-gray-400">
                 DIFFICULTY
               </p>
 
               <div className="flex items-center gap-3">
                 <span className="text-orange-400">
-                  {'★'.repeat(placeholderData.difficulty)}
+                  {'★'.repeat(idea.difficulty)}
 
                   <span className="text-gray-300">
-                    {'★'.repeat(5 - placeholderData.difficulty)}
+                    {'★'.repeat(5 - idea.difficulty)}
                   </span>
                 </span>
 
                 <span className="border border-orange-200 bg-orange-50 px-2 py-1 text-[10px] tracking-widest text-orange-500">
-                  {placeholderData.difficultyLabel}
+                  {difficultyLabel}
                 </span>
               </div>
+            </div>
+
+            {/* Votes */}
+            <div className="flex flex-1 items-center justify-between border border-gray-300 bg-white px-6 py-5">
+              <div className="flex items-center gap-4">
+                <span className="text-2xl">👍</span>
+
+                <span className="text-2xl font-bold">{votes?.votes}</span>
+
+                <span className="text-[10px] tracking-[0.2em] text-gray-400">
+                  TEAM MEMBERS WOULD BUILD THIS
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => addVote.mutate()}
+                className="ml-6 bg-green-400 px-5 py-3 text-xs font-bold tracking-widest transition hover:bg-black hover:text-white"
+              >
+                I WOULD BUILD THIS
+              </button>
             </div>
           </div>
 

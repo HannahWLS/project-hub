@@ -74,4 +74,31 @@ router.post('/', async (req, res, next) => {
   }
 })
 
+// NEW! Votes function added Sat 12:07 by Hannah
+router.get('/:id/votes', async (req, res, next) => {
+  try {
+    const id = Number(req.params.id)
+
+    const votes = await db.getVotesByIdeaId(id)
+
+    res.json({ votes })
+  } catch (error) {
+    next(error)
+  }
+})
+
+router.post('/:id/votes', async (req, res, next) => {
+  try {
+    const id = Number(req.params.id)
+
+    await db.addVote(id)
+
+    res.sendStatus(201)
+  } catch (error) {
+    next(error)
+  }
+})
+
+//----------------------------------------------------
+
 export default router
