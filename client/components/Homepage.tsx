@@ -89,6 +89,18 @@ function Homepage() {
                   <p className="font-sans text-sm  text-gray-600">
                     {idea.description_short}
                   </p>
+                  <div className="mt-auto pt-6">
+                    <p className="mb-2 text-[10px] tracking-[0.2em] text-gray-400">
+                      DIFFICULTY
+                    </p>
+
+                    <span className="text-orange-400">
+                      {'★'.repeat(idea.difficulty)}
+                      <span className="text-gray-300">
+                        {'★'.repeat(5 - idea.difficulty)}
+                      </span>
+                    </span>
+                  </div>
                 </article>
               </Link>
             ))
