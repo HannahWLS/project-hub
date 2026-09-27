@@ -1,8 +1,15 @@
 import { Link } from 'react-router'
 import useIdeas from '../hooks/use-ideas'
+import { useState } from 'react'
 
 function Homepage() {
   const ideas = useIdeas()
+
+  const [aplhabetSort, setAplhabetSort] = useState(false)
+
+  function onAlphaBetToggleClick() {
+    setAplhabetSort(!aplhabetSort)
+  }
 
   if (ideas.isPending) {
     return <h2>Loading ideas...</h2>
@@ -15,6 +22,10 @@ function Homepage() {
         <p>{ideas.error.message}</p>
       </div>
     )
+  }
+
+  if (aplhabetSort === true) {
+    ideas.data.ideas.sort((idea, idea2) => idea.name.localeCompare(idea2.name))
   }
 
   // Tailwind ----------
@@ -66,6 +77,13 @@ function Homepage() {
               + ADD IDEA
             </button>
           </Link>
+
+          <button
+            onClick={onAlphaBetToggleClick}
+            className="bg-green-400 px-6 py-3 text-xs font-bold tracking-widest transition hover:bg-black hover:text-white"
+          >
+            {aplhabetSort === true ? 'ALPHABET SORT✅' : 'ALPHABET SORT'}
+          </button>
         </section>
 
         <section className="grid gap-5  grid grid-cols-1 md:grid-cols-3">
