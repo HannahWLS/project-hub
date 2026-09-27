@@ -35,7 +35,8 @@ router.get('/:id', async (req, res, next) => {
 
 router.patch('/:id', async (req, res, next) => {
   try {
-    const { title, name, description_short, description_long } = req.body
+    const { title, name, description_short, description_long, difficulty } =
+      req.body
     const id = Number(req.params.id)
 
     const ideaUpdated = await db.updateIdea(
@@ -44,6 +45,7 @@ router.patch('/:id', async (req, res, next) => {
       title,
       description_short,
       description_long,
+      difficulty,
     )
 
     if (!ideaUpdated) {
@@ -58,12 +60,14 @@ router.patch('/:id', async (req, res, next) => {
 
 router.post('/', async (req, res, next) => {
   try {
-    const { name, title, description_long, description_short } = req.body
+    const { name, title, description_long, description_short, difficulty } =
+      req.body
     const id = await db.addNewIdea(
       name,
       title,
       description_long,
       description_short,
+      difficulty,
     )
 
     const url = `/api/v1/ideas/${id}`

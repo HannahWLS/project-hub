@@ -5,11 +5,11 @@ export interface Ideas {
   title: string
   description_short: string
   description_long: string
+  difficulty: number
 }
 
 export interface IdeasStretch extends Ideas {
   emoji: string
   votes: number
   comments: number
-  difficulty: number
 }
