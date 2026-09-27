@@ -55,5 +55,17 @@ export async function seed(knex) {
         'Just One Tiny CSS Change is the essential tool for developers who physically cannot move on when a button is three pixels too far to the left. What starts as a quick padding adjustment soon becomes a complete redesign involving twelve Tailwind classes, three breakpoints and an existential crisis over whether gap-4 or gap-5 feels more balanced. Features include “Why isn’t this centred?”, compulsive browser resizing, and the ability to rebuild an entire component because the border radius just wasn’t quite right.',
       difficulty: 3,
     },
+    {
+      id: 5,
+      user_id: 5,
+      name: 'Dylan',
+      emoji: '🧠',
+      title: 'The Code Whisperer™',
+      description_short:
+        'Give him a broken function, three mystery errors and five minutes. Somehow it just works.',
+      description_long:
+        'The Code Whisperer™ is an advanced debugging system powered entirely by Dylan casually knowing how to fix things the rest of us have been staring at for the last 45 minutes. Simply provide a terrifying error message, a function that definitely worked yesterday, or several hundred lines of questionable code and wait for the inevitable “oh, I think I know what it is.” Features include suspiciously fast problem solving, the ability to understand error messages written in what appears to be another language, and casually producing code that actually works on the first try. We’re not entirely convinced Dylan isn’t secretly three senior developers in a trench coat.',
+      difficulty: 5,
+    },
   ])
 }
