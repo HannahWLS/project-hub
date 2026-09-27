@@ -68,7 +68,7 @@ function Homepage() {
           </Link>
         </section>
 
-        <section className="grid gap-5  grid-cols-3">
+        <section className="grid gap-5  grid grid-cols-1 md:grid-cols-3">
           {ideas.data?.ideas.length === 0 ? (
             <p className="text-sm text-gray-500">No ideas yet.</p>
           ) : (
