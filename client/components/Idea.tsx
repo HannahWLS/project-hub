@@ -55,6 +55,8 @@ export default function SingleIdea() {
   // tracking: between letters
   // leading: between lines
   // justify-between: spreads evenly
+  const difficultyLabel =
+    idea.difficulty <= 2 ? 'EASY' : idea.difficulty === 3 ? 'MEDIUM' : 'HARD'
 
   return (
     <div className="min-h-screen bg-[#f5f4ef] font-mono text-[#151515]">
@@ -87,7 +89,7 @@ export default function SingleIdea() {
           <div className="mb-4 flex items-center gap-2 text-xs tracking-widest text-green-500">
             <span>{idea.emoji}</span>
 
-            <span>PROJECT</span>
+            <span>PROJECT | added by {idea.name}</span>
           </div>
 
           {/* Title, description and edit button */}
@@ -119,15 +121,15 @@ export default function SingleIdea() {
 
               <div className="flex items-center gap-3">
                 <span className="text-orange-400">
-                  {'★'.repeat(placeholderData.difficulty)}
+                  {'★'.repeat(idea.difficulty)}
 
                   <span className="text-gray-300">
-                    {'★'.repeat(5 - placeholderData.difficulty)}
+                    {'★'.repeat(5 - idea.difficulty)}
                   </span>
                 </span>
 
                 <span className="border border-orange-200 bg-orange-50 px-2 py-1 text-[10px] tracking-widest text-orange-500">
-                  {placeholderData.difficultyLabel}
+                  {difficultyLabel}
                 </span>
               </div>
             </div>
