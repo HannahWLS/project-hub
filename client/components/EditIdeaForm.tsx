@@ -19,6 +19,7 @@ export default function EditIdeaForm({
   title,
   description_short,
   description_long,
+  difficulty,
   submitLabel,
   onSubmit,
 }: Props) {
@@ -29,6 +30,7 @@ export default function EditIdeaForm({
     title,
     description_short,
     description_long,
+    difficulty: difficulty ?? 3,
   })
 
   const handleChange = (
@@ -39,7 +41,7 @@ export default function EditIdeaForm({
     const { name, value } = event.target
     setFormState((previous) => ({
       ...previous,
-      [name]: value,
+      [name]: name === 'difficulty' ? Number(value) : value,
     }))
   }
 
@@ -142,6 +144,29 @@ export default function EditIdeaForm({
         value={formState.description_long}
         className="mb-8 w-full border border-gray-300 bg-white px-4 py-3 font-sans text-sm outline-none transition placeholder:text-gray-400 focus:border-green-400"
       />
+
+      {/* Difficulty selector */}
+      <label
+        htmlFor="difficulty"
+        className="mb-2 block text-[10px] tracking-[0.2em] text-gray-500 uppercase"
+      >
+        Difficulty
+      </label>
+
+      <select
+        id="difficulty"
+        name="difficulty"
+        value={formState.difficulty}
+        onChange={handleChange}
+        required
+        className="mb-8 w-full border border-gray-300 bg-white px-4 py-3 font-sans text-sm outline-none transition focus:border-green-400"
+      >
+        <option value={1}>Very Easy</option>
+        <option value={2}>Easy</option>
+        <option value={3}>Medium</option>
+        <option value={4}>Hard</option>
+        <option value={5}>Very Hard</option>
+      </select>
 
       {/* Submit button */}
       <button className="bg-green-400 px-6 py-3 text-xs font-bold tracking-widest uppercase transition hover:bg-black hover:text-white">

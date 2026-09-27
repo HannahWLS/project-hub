@@ -31,10 +31,11 @@ export async function updateIdea(
   title: string,
   description_short: string,
   description_long: string,
+  difficulty: number,
 ): Promise<number> {
   return await connection('ideas')
     .where('id', id)
-    .update({ name, title, description_short, description_long })
+    .update({ name, title, description_short, description_long, difficulty })
 }
 
 export async function addNewIdea(
@@ -42,12 +43,14 @@ export async function addNewIdea(
   title: string,
   description_long: string,
   description_short: string,
+  difficulty: number,
 ): Promise<number> {
   const result = await connection('ideas').insert({
     name,
     title,
     description_long,
     description_short,
+    difficulty,
   })
   const id = result[0]
 

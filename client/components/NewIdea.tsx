@@ -73,6 +73,7 @@ export default function NewIdea() {
               title=""
               description_short=""
               description_long=""
+              difficulty={3}
               onSubmit={handleSubmit}
             />
           </div>
