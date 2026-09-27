@@ -82,7 +82,7 @@ function Homepage() {
             onClick={onAlphaBetToggleClick}
             className="bg-green-400 px-6 py-3 text-xs font-bold tracking-widest transition hover:bg-black hover:text-white"
           >
-            {aplhabetSort === true ? 'ALPHABET SORT✅' : 'ALPHABET SORT'}
+            {aplhabetSort === true ? 'Names sorted' : 'Sort by name A-Z'}
           </button>
         </section>
 
