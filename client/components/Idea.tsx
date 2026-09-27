@@ -63,9 +63,6 @@ export default function SingleIdea() {
   const difficultyLabel =
     idea.difficulty <= 2 ? 'EASY' : idea.difficulty === 3 ? 'MEDIUM' : 'HARD'
 
-  const difficultyLabel =
-    idea.difficulty <= 2 ? 'EASY' : idea.difficulty === 3 ? 'MEDIUM' : 'HARD'
-
   return (
     <div className="min-h-screen bg-[#f5f4ef] font-mono text-[#151515]">
       {/* Header */}
