@@ -60,6 +60,8 @@ export default function SingleIdea() {
   // tracking: between letters
   // leading: between lines
   // justify-between: spreads evenly
+  const difficultyLabel =
+    idea.difficulty <= 2 ? 'EASY' : idea.difficulty === 3 ? 'MEDIUM' : 'HARD'
 
   const difficultyLabel =
     idea.difficulty <= 2 ? 'EASY' : idea.difficulty === 3 ? 'MEDIUM' : 'HARD'
@@ -95,7 +97,7 @@ export default function SingleIdea() {
           <div className="mb-4 flex items-center gap-2 text-xs tracking-widest text-green-500">
             <span>{idea.emoji}</span>
 
-            <span>PROJECT</span>
+            <span>PROJECT | added by {idea.name}</span>
           </div>
 
           {/* Title, description and edit button */}
