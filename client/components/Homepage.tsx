@@ -5,10 +5,10 @@ import { useState } from 'react'
 function Homepage() {
   const ideas = useIdeas()
 
-  const [aplhabetSort, setAplhabetSort] = useState(false);
+  const [aplhabetSort, setAplhabetSort] = useState(false)
 
   function onAlphaBetToggleClick() {
-    setAplhabetSort(!aplhabetSort)  
+    setAplhabetSort(!aplhabetSort)
   }
 
   if (ideas.isPending) {
@@ -25,7 +25,7 @@ function Homepage() {
   }
 
   if (aplhabetSort === true) {
-    ideas.data.ideas.sort((idea, idea2) => idea.name.localeCompare(idea2.name)); 
+    ideas.data.ideas.sort((idea, idea2) => idea.name.localeCompare(idea2.name))
   }
 
   // Tailwind ----------
@@ -76,18 +76,15 @@ function Homepage() {
             <button className="bg-green-400 px-6 py-3 text-xs font-bold tracking-widest transition hover:bg-black hover:text-white">
               + ADD IDEA
             </button>
-
-            
           </Link>
 
-          <button onClick={onAlphaBetToggleClick} className="bg-green-400 px-6 py-3 text-xs font-bold tracking-widest transition hover:bg-black hover:text-white">
-              {aplhabetSort === true ? "ALPHABET SORT✅" : "ALPHABET SORT"}
+          <button
+            onClick={onAlphaBetToggleClick}
+            className="bg-green-400 px-6 py-3 text-xs font-bold tracking-widest transition hover:bg-black hover:text-white"
+          >
+            {aplhabetSort === true ? 'ALPHABET SORT✅' : 'ALPHABET SORT'}
           </button>
         </section>
-
-        
-
-  
 
         <section className="grid gap-5  grid grid-cols-1 md:grid-cols-3">
           {ideas.data?.ideas.length === 0 ? (
